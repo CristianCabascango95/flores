@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Melany 🌻</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* INICIO */
+        #inicio {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            z-index: 10;
+        }
+
+        #inicio p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #f5cc5c;
+            margin-bottom: 20px;
+        }
+
+        #inicio button {
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            background: #f5cc5c;
+            cursor: pointer;
+        }
+
+        /* UNIVERSO */
+        #universo {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 2s;
+        }
+
+        #escena {
+            width: 600px;
+            height: 600px;
+            position: relative;
+            margin: auto;
+        }
+
+        /* NOMBRE */
+        #centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        #centro h1 {
+            font-size: 4rem;
+            text-shadow: 0 0 20px #fff, 0 0 40px #f5cc5c;
+        }
+
+        /* CANVAS */
+        #starCanvas {
+            position: fixed;
+            inset: 0;
+        }
+
+        /* GIRASOL */
+        .sunflower-card {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .sf-label {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* ORBITA */
+        .orbiter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="starCanvas"></canvas>
+
+    <div id="inicio">
+        <p>El universo te esperaba ✨</p>
+        <button onclick="startJourney()">Iniciar</button>
+    </div>
+
+    <div id="universo">
+        <div id="escena">
+            <div id="centro">
+                <h1>MELANY</h1>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        /* ============================
+           ESTRELLAS MEJORADAS
+        ============================ */
+        const c = document.getElementById('starCanvas');
+        const cx = c.getContext('2d');
+
+        function resize() {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const stars = [];
+
+        for (let i = 0; i < 1500; i++) {
+            stars.push({
+                x: Math.random() * c.width,
+                y: Math.random() * c.height,
+                r: Math.random() * 2,
+                a: Math.random(),
+                da: (Math.random() * 0.02 + 0.002) * (Math.random() > 0.5 ? 1 : -1),
+                life: Math.random() * 200,
+                maxLife: Math.random() * 200 + 100
+            });
+        }
+
+        function drawStars() {
+            cx.clearRect(0, 0, c.width, c.height);
+
+            stars.forEach(s => {
+                s.life++;
+
+                if (s.life > s.maxLife) {
+                    s.x = Math.random() * c.width;
+                    s.y = Math.random() * c.height;
+                    s.life = 0;
+                    s.maxLife = Math.random() * 200 + 100;
+                    s.a = 0;
+                }
+
+                s.a += s.da;
+
+                if (s.a <= 0 || s.a >= 1) s.da *= -1;
+
+                cx.beginPath();
+                cx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                cx.fillStyle = `rgba(255,255,255,${s.a})`;
+                cx.fill();
+            });
+
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        /* ============================
+           GIRASOLES + MENSAJES
+        ============================ */
+        const ORBITS = [
+            { r: 150, msg: "Tu sonrisa ilumina todo 💛", speed: 0.01 },
+            { r: 220, msg: "Eres mi universo 🌌", speed: 0.008 },
+            { r: 300, msg: "Siempre tú 🌻", speed: 0.006 },
+            { r: 380, msg: "Eres arte 🎨", speed: 0.005 },
+            { r: 450, msg: "Lo mejor de mi vida 💫", speed: 0.004 }
+        ];
+
+        const escena = document.getElementById("escena");
+
+        ORBITS.forEach((o, i) => {
+            const el = document.createElement("div");
+            el.className = "orbiter";
+
+            let angle = Math.random() * Math.PI * 2;
+
+            function animate() {
+                angle += o.speed;
+
+                const x = Math.cos(angle) * o.r;
+                const y = Math.sin(angle) * o.r;
+
+                el.style.transform = `translate(${x}px,${y}px)`;
+
+                requestAnimationFrame(animate);
+            }
+
+            const card = document.createElement("div");
+            card.className = "sunflower-card";
+            card.innerHTML = `🌻<div class="sf-label">${o.msg}</div>`;
+
+            el.appendChild(card);
+            escena.appendChild(el);
+
+            animate();
+        });
+
+        /* ============================
+           INICIO
+        ============================ */
+        function startJourney() {
+            document.getElementById("inicio").style.display = "none";
+            document.getElementById("universo").style.opacity = "1";
+        }
+
+    </script>
+
+</body>
+
+</html>

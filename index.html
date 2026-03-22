@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Melany 🌻</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            perspective: 1200px;
+        }
+
+        /* ══════════════════════════════════════
+           PANTALLA INICIO
+        ══════════════════════════════════════ */
+        #inicio {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://wallpapers.com/images/hd/sunflower-aesthetic-iphone-zbtbv67ljb9zoea8.jpg') no-repeat center center;
+            background-size: contain;
+            background-color: #000;
+            transition: opacity 1.5s ease;
+        }
+
+        #inicio p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #f5cc5c;
+            letter-spacing: 3px;
+            margin-bottom: 2.5rem;
+            text-shadow: 0 0 20px rgba(245, 204, 92, 0.5);
+            animation: textPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes textPulse {
+
+            0%,
+            100% {
+                opacity: 0.8;
+            }
+
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 30px rgba(245, 204, 92, 0.9);
+            }
+        }
+
+        #inicio button {
+            padding: 16px 52px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.03);
+        }
+
+        #inicio button:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+            transform: scale(1.06) translateY(-3px);
+        }
+
+        /* ══════════════════════════════════════
+           CARTA
+        ══════════════════════════════════════ */
+        #carta-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(18px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease;
+        }
+
+        .carta {
+            max-width: 580px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(245, 204, 92, 0.25);
+            border-radius: 24px;
+            padding: 3.5rem 3rem;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7), 0 0 40px rgba(245, 204, 92, 0.08);
+            transform: scale(0.85) translateY(30px);
+            transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        #carta-overlay.visible .carta {
+            transform: scale(1) translateY(0);
+        }
+
+        .carta h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #f5cc5c;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 20px rgba(245, 204, 92, 0.4);
+        }
+
+        .carta p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        .carta button {
+            padding: 13px 40px;
+            background: #f5cc5c;
+            color: #000;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carta button:hover {
+            box-shadow: 0 0 30px rgba(245, 204, 92, 0.8);
+            transform: scale(1.05);
+        }
+
+        /* ══════════════════════════════════════
+           UNIVERSO (ESCENA PRINCIPAL)
+        ══════════════════════════════════════ */
+        #universo {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 2.5s ease;
+        }
+
+        /* ── Canvas de estrellas ── */
+        #starCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Nebulosa ── */
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .neb1 {
+            width: 700px;
+            height: 700px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(60, 20, 120, 0.5) 0%, transparent 70%);
+        }
+
+        .neb2 {
+            width: 500px;
+            height: 500px;
+            left: 30%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(20, 80, 140, 0.4) 0%, transparent 70%);
+        }
+
+        .neb3 {
+            width: 400px;
+            height: 400px;
+            right: 20%;
+            bottom: 20%;
+            background: radial-gradient(circle, rgba(140, 80, 20, 0.3) 0%, transparent 70%);
+        }
+
+        /* ── Escena 3D ── */
+        #escena {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            transform-style: preserve-3d;
+            transition: transform 0.08s linear;
+        }
+
+        /* ── Centro / Nombre: orbita girando como planeta ── */
+        #centro-wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            /* Empujamos el nombre al frente en Z para que nada lo tape */
+            transform: translateZ(100px);
+            animation: nameOrbit 14s linear infinite;
+        }
+
+        @keyframes nameOrbit {
+            from {
+                transform: translateZ(100px) rotateY(0deg);
+            }
+
+            to {
+                transform: translateZ(100px) rotateY(360deg);
+            }
+        }
+
+        /* contra-giro so text stays readable */
+        #centro {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            pointer-events: none;
+            animation: nameCounter 14s linear infinite;
+        }
+
+        @keyframes nameCounter {
+            from {
+                transform: translate(-50%, -50%) rotateY(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotateY(-360deg);
+            }
+        }
+
+        #centro h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            letter-spacing: 8px;
+            color: #fff;
+            text-shadow:
+                0 0 20px #fff,
+                0 0 40px #f5cc5c,
+                0 0 80px #f5cc5c,
+                0 0 120px rgba(245, 204, 92, 0.5);
+            animation: namePulse 4s ease-in-out infinite;
+        }
+
+        @keyframes namePulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 20px #fff, 0 0 40px #f5cc5c, 0 0 80px #f5cc5c;
+            }
+
+            50% {
+                text-shadow: 0 0 30px #fff, 0 0 60px #f5cc5c, 0 0 120px #f5cc5c, 0 0 160px rgba(245, 204, 92, 0.4);
+            }
+        }
+
+        #centro .sub {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: rgba(245, 204, 92, 0.85);
+            margin-top: 0.3rem;
+            letter-spacing: 3px;
+            /* glow sutil para legibilidad */
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, transparent 80%);
+            padding: 10px 40px;
+            border-radius: 50%;
+        }
+
+        /* ── Núcleo brillante detrás ── */
+        #nucleo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, #f5cc5c 40%, transparent 70%);
+            filter: blur(18px);
+            animation: nucleoPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes nucleoPulse {
+
+            0%,
+            100% {
+                opacity: 0.7;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.25);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           CAPAS 3D DE ESTRELLAS (parallax con translateZ)
+        ══════════════════════════════════════ */
+        .star-layer {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Capa FONDO: estrellas diminutas y lejanas */
+        .star-layer.far {
+            width: 1px;
+            height: 1px;
+            box-shadow:
+                /* 60 estrellas lejanas generadas manualmente (tiny white dots) */
+                120px 45px 0 0 rgba(255, 255, 255, 0.5),
+                340px 200px 0 0 rgba(255, 255, 255, 0.4),
+                80px 380px 0 0 rgba(255, 255, 255, 0.6),
+                260px 510px 0 0 rgba(255, 255, 255, 0.3),
+                450px 90px 0 0 rgba(255, 255, 255, 0.5),
+                -120px 300px 0 0 rgba(255, 255, 255, 0.4),
+                -300px 150px 0 0 rgba(255, 255, 255, 0.55),
+                -80px -200px 0 0 rgba(255, 255, 255, 0.3),
+                510px 310px 0 0 rgba(255, 255, 255, 0.5),
+                -400px -100px 0 0 rgba(255, 255, 255, 0.6),
+                200px -250px 0 0 rgba(255, 255, 255, 0.4),
+                -250px 400px 0 0 rgba(255, 255, 255, 0.5),
+                380px -180px 0 0 rgba(255, 255, 255, 0.35),
+                -180px -350px 0 0 rgba(255, 255, 255, 0.45),
+                550px -200px 0 0 rgba(255, 255, 255, 0.5),
+                -500px 250px 0 0 rgba(255, 255, 255, 0.4),
+                -350px -250px 0 0 rgba(255, 255, 255, 0.55),
+                430px 430px 0 0 rgba(255, 255, 255, 0.3),
+                -60px 490px 0 0 rgba(255, 255, 255, 0.5),
+                160px 300px 0 0 rgba(255, 255, 255, 0.45);
+            transform: translateZ(-400px);
+            animation: starTwink 6s ease-in-out infinite alternate;
+        }
+
+        /* Capa MEDIA */
+        .star-layer.mid {
+            width: 1.5px;
+            height: 1.5px;
+            box-shadow:
+                200px 130px 0 0 rgba(255, 255, 255, 0.7),
+                -130px 220px 0 0 rgba(255, 255, 255, 0.6),
+                310px -100px 0 0 rgba(255, 255, 255, 0.8),
+                -220px -180px 0 0 rgba(255, 255, 255, 0.7),
+                400px 270px 0 0 rgba(255, 255, 255, 0.65),
+                -360px 80px 0 0 rgba(255, 255, 255, 0.75),
+                50px -310px 0 0 rgba(255, 255, 255, 0.6),
+                -480px -60px 0 0 rgba(255, 255, 255, 0.5),
+                280px 400px 0 0 rgba(255, 255, 255, 0.7),
+                -160px -400px 0 0 rgba(255, 255, 255, 0.65),
+                100px 180px 0 0 rgba(255, 240, 180, 0.7),
+                -290px 320px 0 0 rgba(255, 240, 180, 0.6),
+                440px -230px 0 0 rgba(255, 240, 180, 0.65),
+                -70px 350px 0 0 rgba(255, 255, 255, 0.7);
+            transform: translateZ(-200px);
+            animation: starTwink 4s ease-in-out infinite alternate;
+            animation-delay: 1s;
+        }
+
+        /* Capa FRENTE: estrellas grandes y brillantes */
+        .star-layer.near {
+            width: 2px;
+            height: 2px;
+            box-shadow:
+                -230px 140px 1px 0 rgba(255, 255, 255, 0.9),
+                170px -170px 1px 0 rgba(255, 240, 180, 1),
+                -90px -270px 1px 0 rgba(255, 255, 255, 0.95),
+                310px 200px 1px 0 rgba(255, 240, 180, 0.9),
+                -400px 250px 1px 0 rgba(255, 255, 255, 1),
+                -20px 420px 1px 0 rgba(255, 240, 180, 0.85),
+                460px -100px 1px 0 rgba(255, 255, 255, 0.9),
+                -350px -320px 1px 0 rgba(255, 240, 180, 0.95),
+                200px 370px 1px 0 rgba(255, 255, 255, 0.9);
+            transform: translateZ(-20px);
+            animation: starTwink 3s ease-in-out infinite alternate;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes starTwink {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Nebulosas dentro de la escena 3D */
+        .nebula-3d {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            pointer-events: none;
+            opacity: 0.55;
+            animation: nebPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes nebPulse {
+            from {
+                opacity: 0.35;
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            to {
+                opacity: 0.65;
+                transform: translate(-50%, -50%) scale(1.12);
+            }
+        }
+
+
+        /* ══════════════════════════════════════
+           CONSTELACIONES 3D (Grupos de estrellas conectadas)
+        ══════════════════════════════════════ */
+        .constellation-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff, 0 0 15px rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .constellation-line {
+            position: absolute;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 2px rgba(255, 255, 255, 0.1);
+            transform-origin: 0 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Espiral de galaxia de fondo */
+        #universo::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: conic-gradient(from 0deg at 50% 50%,
+                    rgba(60, 15, 120, 0.10) 0deg,
+                    rgba(0, 0, 0, 0) 55deg,
+                    rgba(245, 204, 92, 0.05) 120deg,
+                    rgba(0, 0, 0, 0) 175deg,
+                    rgba(15, 60, 140, 0.08) 240deg,
+                    rgba(0, 0, 0, 0) 300deg,
+                    rgba(60, 15, 120, 0.10) 360deg);
+            pointer-events: none;
+            z-index: 0;
+            animation: galaxySpin 100s linear infinite;
+        }
+
+        @keyframes galaxySpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ══════════════════════════════════════
+           GIRASOL ORBITANTE + MENSAJE
+        ══════════════════════════════════════ */
+        .orbiter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            /* animation set by JS */
+        }
+
+        .orbiter-inner {
+            /* counter-rotate so the card always faces viewer */
+            transform-style: preserve-3d;
+        }
+
+        /* La tarjeta girasol */
+        .sunflower-card {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: default;
+            transition: transform 0.3s;
+        }
+
+        .sunflower-card:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Contenedor del Ramo (3 girasoles) */
+        .bouquet-wrap {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            transform-style: preserve-3d;
+        }
+
+        .bouquet-wrap .sf-svg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+        }
+
+        /* Estrellas orbitales que parpadean */
+        .orbital-star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px rgba(245, 204, 92, 0.8);
+            pointer-events: none;
+            animation: orbitalFlicker 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbitalFlicker {
+            0% {
+                opacity: 0.3;
+                transform: scale(0.6);
+                filter: brightness(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+                filter: brightness(1.5);
+            }
+        }
+
+        /* SVG del girasol — el SVG rota solo */
+        .sf-svg {
+            filter: drop-shadow(0 0 10px rgba(245, 180, 0, 0.7));
+            animation: sfSpin 18s linear infinite;
+        }
+
+        @keyframes sfSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Etiqueta de mensaje */
+        .sf-label {
+            background: rgba(5, 3, 15, 0.88);
+            border: 1px solid rgba(245, 204, 92, 0.4);
+            border-bottom: 2px solid #f5cc5c;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            color: #fff;
+            white-space: nowrap;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(245, 204, 92, 0.12);
+            backdrop-filter: blur(8px);
+            max-width: 200px;
+            white-space: normal;
+            line-height: 1.35;
+        }
+
+        /* ══════════════════════════════════════
+           LLUVIA DE GIRASOLES CSS
+        ══════════════════════════════════════ */
+        .rain-sf {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            animation: sfRain linear forwards;
+        }
+
+        @keyframes sfRain {
+            0% {
+                transform: translateY(-8vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+
+            6% {
+                opacity: 0.9;
+            }
+
+            92% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(540deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* ══════════════════════════════════════
+           METEORITOS
+        ══════════════════════════════════════ */
+        .meteor {
+            position: fixed;
+            width: 180px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #fff);
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0;
+            animation: meteorFall linear infinite;
+        }
+
+        @keyframes meteorFall {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-45deg);
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-900px, 900px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── STARS CANVAS ── -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- Audio local -->
+    <audio id="musica-fondo" loop>
+        <source src="Manuel Medrano - Bajo El Agua (Video Oficial).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ══════════════════════════════════════
+     PANTALLA INICIO
+══════════════════════════════════════ -->
+    <div id="inicio">
+        <p>✦ El universo entero te estaba esperando ✦</p>
+        <button onclick="startJourney()">🌻 Iniciar Viaje</button>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     CARTA
+══════════════════════════════════════ -->
+    <div id="carta-overlay">
+        <div class="carta">
+            <h2>Para Melany 🌻</h2>
+            <p>
+                Melany, dicen que las flores amarillas significan un amor que llegó para iluminar la vida.
+                <em style="color:#f5cc5c; font-style:normal;">Si pudiera elegir un lugar seguro, sería siempre a tu
+                    lado.</em>
+                Cada girasol que gira a tu alrededor lleva un mensaje que siento de verdad.
+                Te admiro y te quiero muchísimo.
+            </p>
+            <button onclick="closeLetter()">Explorar el universo ✨</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     UNIVERSO
+══════════════════════════════════════ -->
+    <div id="universo">
+        <!-- Nebulosas -->
+        <div class="nebula neb1"></div>
+        <div class="nebula neb2"></div>
+        <div class="nebula neb3"></div>
+
+        <!-- 15 Meteoritos con largos, velocidades y ángulos variados -->
+        <div class="meteor" style="width:200px;top: 5%;left:95%; animation-duration:1.8s;animation-delay:0s;"></div>
+        <div class="meteor" style="width:140px;top:20%;left:105%;animation-duration:2.4s;animation-delay:0.6s;"></div>
+        <div class="meteor" style="width:260px;top:35%;left:90%; animation-duration:1.6s;animation-delay:1.2s;"></div>
+        <div class="meteor" style="width:180px;top:50%;left:100%;animation-duration:2.9s;animation-delay:0.3s;"></div>
+        <div class="meteor" style="width:110px;top:65%;left:92%; animation-duration:2.1s;animation-delay:1.9s;"></div>
+        <div class="meteor" style="width:220px;top:80%;left:98%; animation-duration:1.7s;animation-delay:2.5s;"></div>
+        <div class="meteor" style="width:160px;top:10%;left:80%; animation-duration:2.3s;animation-delay:3.1s;"></div>
+        <div class="meteor" style="width:300px;top:25%;left:88%; animation-duration:1.5s;animation-delay:0.9s;"></div>
+        <div class="meteor" style="width:130px;top:42%;left:102%;animation-duration:2.7s;animation-delay:1.5s;"></div>
+        <div class="meteor" style="width:190px;top:58%;left:85%; animation-duration:2.0s;animation-delay:4.2s;"></div>
+        <div class="meteor" style="width:250px;top:72%;left:97%; animation-duration:1.9s;animation-delay:3.8s;"></div>
+        <div class="meteor" style="width:170px;top:88%;left:93%; animation-duration:2.2s;animation-delay:5.0s;"></div>
+        <div class="meteor" style="width:120px;top: 3%;left:72%; animation-duration:2.6s;animation-delay:2.0s;"></div>
+        <div class="meteor" style="width:210px;top:15%;left:115%;animation-duration:1.4s;animation-delay:0.4s;"></div>
+        <div class="meteor" style="width:280px;top:45%;left:78%; animation-duration:2.8s;animation-delay:1.1s;"></div>
+
+        <!-- Escena 3D principal -->
+        <div id="escena">
+            <!-- Estrellas CSS en 3 capas con translateZ (profundidad 3D real) -->
+            <div class="star-layer far" style="top:50%;left:50%;"></div>
+            <div class="star-layer mid" style="top:50%;left:50%;"></div>
+            <div class="star-layer near" style="top:50%;left:50%;"></div>
+            <!-- Nebulosas flotando en 3D -->
+            <div class="nebula-3d"
+                style="width:600px;height:600px;top:50%;left:50%;background:radial-gradient(circle,rgba(60,15,110,0.6) 0%,transparent 70%);transform:translate(-50%,-50%) translateZ(-300px);">
+            </div>
+            <div class="nebula-3d"
+                style="width:400px;height:400px;top:35%;left:30%;background:radial-gradient(circle,rgba(15,70,130,0.55) 0%,transparent 70%);transform:translate(-50%,-50%) translateZ(-180px);animation-delay:3s;">
+            </div>
+            <div class="nebula-3d"
+                style="width:350px;height:350px;top:65%;left:70%;background:radial-gradient(circle,rgba(130,60,10,0.4) 0%,transparent 70%);transform:translate(-50%,-50%) translateZ(-100px);animation-delay:5s;">
+            </div>
+            <div id="nucleo"></div>
+            <!-- wrapper orbital del nombre -->
+            <div id="centro-wrap">
+                <div id="centro">
+                    <h1>Melany</h1>
+                    <div class="sub">― I Love You ―</div>
+                </div>
+            </div>
+            <!-- Órbitas y girasoles se inyectan por JS -->
+        </div>
+    </div>
+
+    <script>
+        /* ══════════════════════════════════════════════════════════
+           ESTRELLAS EN CANVAS (campo denso y realista)
+        ══════════════════════════════════════════════════════════ */
+        (function initStars() {
+            const c = document.getElementById('starCanvas');
+            const cx = c.getContext('2d');
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+
+            // 900 estrellas en 3 capas de profundidad (diferentes tamaños y velocidades de parpadeo)
+            const stars = Array.from({ length: 900 }, (_, i) => {
+                const layer = i < 400 ? 0 : i < 720 ? 1 : 2; // 0=fondo,1=medio,2=frente
+                return {
+                    x: Math.random() * c.width,
+                    y: Math.random() * c.height,
+                    r: layer === 0 ? Math.random() * 0.8 + 0.1
+                        : layer === 1 ? Math.random() * 1.4 + 0.4
+                            : Math.random() * 2.4 + 0.8,
+                    a: Math.random(),
+                    // DA más alto para parpadeo más intenso
+                    da: (Math.random() - 0.5) * (0.008 + layer * 0.012),
+                    // estrellas de frente parpadean más rápido
+                    color: layer === 2
+                        ? `${Math.random() > 0.6 ? '255,240,180' : '255,255,255'}`  // dorado o blanco
+                        : '255,255,255',
+                };
+            });
+
+            function drawStars() {
+                cx.clearRect(0, 0, c.width, c.height);
+                stars.forEach(s => {
+                    s.a += s.da;
+
+                    // Si llega a 0, reposicionar aleatoriamente (efecto de "aparecer randómicamente")
+                    if (s.a <= 0.04) {
+                        s.a = 0.04;
+                        s.da = Math.abs(s.da);
+                        if (Math.random() > 0.3) {
+                            s.x = Math.random() * c.width;
+                            s.y = Math.random() * c.height;
+                        }
+                    } else if (s.a >= 1) {
+                        s.a = 1;
+                        s.da = -Math.abs(s.da);
+                    }
+
+                    cx.beginPath();
+                    cx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    cx.fillStyle = `rgba(${s.color},${s.a})`;
+                    cx.fill();
+                });
+                requestAnimationFrame(drawStars);
+            }
+            drawStars();
+
+            window.addEventListener('resize', () => {
+                c.width = window.innerWidth;
+                c.height = window.innerHeight;
+            });
+        })();
+
+        /* ══════════════════════════════════════════════════════════
+           SVG GIRASOL REALISTA (generado en JS)
+           Espiral de Fibonacci real para las semillas
+        ══════════════════════════════════════════════════════════ */
+        function buildSunflowerSVG(size = 90) {
+            const cx = size / 2, cy = size / 2;
+            const r = size / 2;
+
+            // ── pétalos
+            const numP = 20;
+            let petals = '';
+            for (let i = 0; i < numP; i++) {
+                const a = (i / numP) * 360;
+                const pLen = r * 0.58;
+                const pW = r * 0.18;
+                // pétalo como elipse rotada
+                const ea = 0, eb = pW, ry = pLen;
+                petals += `<ellipse
+            cx="${cx}" cy="${cy - r * 0.55}"
+            rx="${pW}" ry="${pLen}"
+            fill="url(#pg${i % 2})"
+            transform="rotate(${a} ${cx} ${cy})"
+            opacity="0.92"/>`;
+            }
+
+            // ── semillas Fibonacci
+            const PHI2 = (1 + Math.sqrt(5)) / 2;
+            PHI2; // golden ratio
+            const seedCount = 160;
+            const diskR = r * 0.42;
+            let seeds = '';
+            for (let i = 0; i < seedCount; i++) {
+                const sr = diskR * Math.sqrt(i / seedCount);
+                const theta = 2 * Math.PI * i / (PHI2 * PHI2);
+                const sx = cx + sr * Math.cos(theta);
+                const sy = cy + sr * Math.sin(theta);
+                const ratio = i / seedCount;
+                const col = ratio < 0.4 ? '#7a3800' : ratio < 0.75 ? '#4a1e00' : '#1a0800';
+                const sr2 = size * 0.016 * (0.7 + ratio * 0.5);
+                seeds += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr2.toFixed(2)}" fill="${col}"/>`;
+            }
+
+            return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="pg0" cx="45%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#ffe066"/>
+          <stop offset="100%" stop-color="#e69500"/>
+        </radialGradient>
+        <radialGradient id="pg1" cx="55%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#ffd000"/>
+          <stop offset="100%" stop-color="#c87800"/>
+        </radialGradient>
+        <radialGradient id="diskG" cx="40%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#7a3800"/>
+          <stop offset="100%" stop-color="#1a0800"/>
+        </radialGradient>
+      </defs>
+      <!-- pétalos -->
+      <g>${petals}</g>
+      <!-- disco central -->
+      <circle cx="${cx}" cy="${cy}" r="${(diskR + size * 0.04).toFixed(1)}" fill="#2a1000"/>
+      <circle cx="${cx}" cy="${cy}" r="${diskR.toFixed(1)}" fill="url(#diskG)"/>
+      <!-- semillas Fibonacci -->
+      <g>${seeds}</g>
+      <!-- brillo de pistilo -->
+      <circle cx="${cx - size * 0.06}" cy="${cy - size * 0.06}" r="${size * 0.055}" fill="rgba(255,200,80,0.18)"/>
+    </svg>`;
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           DATOS DE ÓRBITAS Y MENSAJES
+        ══════════════════════════════════════════════════════════ */
+        const ORBITS = [
+            { radius: 220, tilt: 10, duration: 20, direction: 1, sfSize: 62, message: 'Tu sonrisa ilumina mi mundo 🌟', delay: 0 },
+            { radius: 280, tilt: 25, duration: 28, direction: -1, sfSize: 60, message: 'Eres el girasol de mi vida 🌻', delay: 0.5 },
+            { radius: 360, tilt: 35, duration: 40, direction: 1, sfSize: 58, message: 'Cada pétalo guarda un recuerdo tuyo 💛', delay: 1 },
+            { radius: 220, tilt: 10, duration: 26, direction: -1, sfSize: 60, message: 'Si pudiera elegir: siempre a tu lado ❤️', delay: 0.25, offsetAngle: 180 },
+            { radius: 280, tilt: 25, duration: 34, direction: 1, sfSize: 58, message: 'Te admiro y te quiero muchísimo 🌼', delay: 0.75, offsetAngle: 180 },
+            { radius: 460, tilt: 48, duration: 48, direction: -1, sfSize: 52, message: 'Eres magia en este vasto universo ✨', delay: 1.5 },
+            { radius: 460, tilt: 48, duration: 55, direction: 1, sfSize: 52, message: 'Contigo el tiempo no existe ⏳', delay: 2, offsetAngle: 180 },
+            { radius: 320, tilt: 30, duration: 32, direction: 1, sfSize: 58, message: 'Mi lugar favorito es donde estés tú 🏡', delay: 0.3 },
+            { radius: 240, tilt: 18, duration: 22, direction: -1, sfSize: 62, message: 'Te quiero hasta el infinito 🌌', delay: 0.1 },
+            { radius: 400, tilt: 42, duration: 44, direction: 1, sfSize: 54, message: 'Brillas más que cualquier estrella 💎', delay: 0.9 },
+            { radius: 400, tilt: 42, duration: 50, direction: -1, sfSize: 54, message: 'Gracias por ser tú, Melany 💖', delay: 1.3, offsetAngle: 180 },
+            { radius: 260, tilt: 20, duration: 30, direction: 1, sfSize: 60, message: 'Un amor que floresce cada día 🌷', delay: 0.6 }
+        ];
+
+        const escena = document.getElementById('escena');
+
+        /* ══════════════════════════════════════════════════════════
+           SISTEMA DE CONSTELACIONES 3D
+        ══════════════════════════════════════════════════════════ */
+        function initConstellations(count = 12) {
+            for (let i = 0; i < count; i++) {
+                const group = document.createElement('div');
+                group.style.position = 'absolute';
+                group.style.transformStyle = 'preserve-3d';
+
+                // Posicionamiento aleatorio en el espacio 3D
+                const tx = (Math.random() - 0.5) * 1200;
+                const ty = (Math.random() - 0.5) * 1200;
+                const tz = (Math.random() - 0.5) * 1000 - 300;
+                group.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px)`;
+
+                const stars = [];
+                const starCount = 3 + Math.floor(Math.random() * 4);
+
+                // Crear estrellas en el grupo
+                for (let j = 0; j < starCount; j++) {
+                    const s = document.createElement('div');
+                    s.className = 'constellation-star';
+                    const x = (Math.random() - 0.5) * 150;
+                    const y = (Math.random() - 0.5) * 150;
+                    const z = (Math.random() - 0.5) * 50;
+                    s.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+                    group.appendChild(s);
+                    stars.push({ x, y, z, el: s });
+                }
+
+                // Conectar estrellas con líneas
+                for (let j = 0; j < stars.length - 1; j++) {
+                    const s1 = stars[j];
+                    const s2 = stars[j + 1];
+                    const line = document.createElement('div');
+                    line.className = 'constellation-line';
+
+                    const dx = s2.x - s1.x;
+                    const dy = s2.y - s1.y;
+                    const dz = s2.z - s1.z;
+                    const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                    line.style.width = `${dist}px`;
+                    // Rotación para orientar la línea entre puntos
+                    const angleY = Math.atan2(dz, dx) * (180 / Math.PI);
+                    const angleZ = Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)) * (180 / Math.PI);
+
+                    line.style.transform = `translate3d(${s1.x}px, ${s1.y}px, ${s1.z}px) rotateY(${-angleY}deg) rotateZ(${angleZ}deg)`;
+                    group.appendChild(line);
+                }
+                escena.appendChild(group);
+            }
+        }
+        initConstellations(15);
+
+
+        // girasoles orbitantes
+        ORBITS.forEach(cfg => {
+            const offsetDeg = cfg.offsetAngle || 0;
+            const dir = cfg.direction;
+            const dur = cfg.duration;
+
+            // ID único para la animación de esta órbita
+            const animName = `orbit_${dur}_${dir}_${offsetDeg}`;
+
+            // Inyectar keyframes si no existen
+            if (!document.querySelector(`[data-anim="${animName}"]`)) {
+                const fromDeg = offsetDeg;
+                const toDeg = offsetDeg + 360 * dir;
+                const style = document.createElement('style');
+                style.dataset.anim = animName;
+                style.textContent = `
+        @keyframes ${animName} {
+            from { transform: rotateX(${cfg.tilt}deg) rotateY(${fromDeg}deg) translateX(${cfg.radius}px); }
+            to   { transform: rotateX(${cfg.tilt}deg) rotateY(${toDeg}deg)   translateX(${cfg.radius}px); }
+        }
+        @keyframes ${animName}_counter {
+            from { transform: rotateY(${-fromDeg}deg) rotateX(${-cfg.tilt}deg); }
+            to   { transform: rotateY(${-toDeg}deg)   rotateX(${-cfg.tilt}deg); }
+        }`;
+                document.head.appendChild(style);
+            }
+
+            // wrapper que orbita
+            const orbiter = document.createElement('div');
+            orbiter.className = 'orbiter';
+            orbiter.style.cssText = `
+        animation: ${animName} ${dur}s linear infinite;
+        animation-delay: ${cfg.delay}s;
+    `;
+
+            // inner que contra-rota para matenerse "de frente"
+            const inner = document.createElement('div');
+            inner.className = 'orbiter-inner';
+            inner.style.cssText = `
+        animation: ${animName}_counter ${dur}s linear infinite;
+        animation-delay: ${cfg.delay}s;
+    `;
+
+            // tarjeta/ramo de girasoles
+            const card = document.createElement('div');
+            card.className = 'sunflower-card';
+
+            const bouquet = document.createElement('div');
+            bouquet.className = 'bouquet-wrap';
+
+            // Crear un ramo de 3 girasoles
+            const positions = [
+                { x: -15, y: -10, rot: -15, scale: 1 },
+                { x: 15, y: -10, rot: 15, scale: 0.9 },
+                { x: 0, y: 15, rot: 0, scale: 1.1 }
+            ];
+
+            positions.forEach(pos => {
+                const sfWrap = document.createElement('div');
+                sfWrap.className = 'sf-svg';
+                sfWrap.style.transform = `translate(-50%, -50%) translate(${pos.x}px, ${pos.y}px) rotate(${pos.rot}deg) scale(${pos.scale})`;
+                sfWrap.style.animationDuration = (10 + Math.random() * 8).toFixed(1) + 's';
+                sfWrap.innerHTML = buildSunflowerSVG(cfg.sfSize);
+                bouquet.appendChild(sfWrap);
+            });
+
+            // Añadir estrellas orbitales (puntos que se mueven con los mensajes)
+            for (let i = 0; i < 4; i++) {
+                const oStar = document.createElement('div');
+                oStar.className = 'orbital-star';
+                const dist = 60 + Math.random() * 40;
+                const angle = Math.random() * Math.PI * 2;
+                oStar.style.left = `calc(50% + ${Math.cos(angle) * dist}px)`;
+                oStar.style.top = `calc(50% + ${Math.sin(angle) * dist}px)`;
+                oStar.style.animationDelay = (Math.random() * 2) + 's';
+                card.appendChild(oStar);
+            }
+
+            const label = document.createElement('div');
+            label.className = 'sf-label';
+            label.textContent = cfg.message;
+
+            card.appendChild(bouquet);
+            card.appendChild(label);
+            inner.appendChild(card);
+            orbiter.appendChild(inner);
+            escena.appendChild(orbiter);
+        });
+
+        /* ══════════════════════════════════════════════════════════
+           MOVIMIENTO 3D CON RATÓN
+        ══════════════════════════════════════════════════════════ */
+        let targetRX = 0, targetRY = 0, currentRX = 0, currentRY = 0;
+
+        document.addEventListener('mousemove', e => {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            targetRX = -(e.clientY - cy) / 12;   // más rápido (antes /30)
+            targetRY = (e.clientX - cx) / 12;
+        });
+
+        (function smoothCamera() {
+            currentRX += (targetRX - currentRX) * 0.14;  // más ágil (antes 0.07)
+            currentRY += (targetRY - currentRY) * 0.14;
+            escena.style.transform = `rotateX(${currentRX}deg) rotateY(${currentRY}deg)`;
+            requestAnimationFrame(smoothCamera);
+        })();
+
+        /* ══════════════════════════════════════════════════════════
+           LLUVIA DE GIRASOLES (CSS emoji)
+        ══════════════════════════════════════════════════════════ */
+        const RAIN_EMOJIS = ['🌻', '🌻', '🌻', '🌼', '🌟', '✨', '💛', '🌻'];
+        function spawnRainFlower() {
+            const el = document.createElement('div');
+            el.className = 'rain-sf';
+            el.textContent = RAIN_EMOJIS[Math.floor(Math.random() * RAIN_EMOJIS.length)];
+            const sz = Math.random() * 18 + 10;
+            el.style.fontSize = sz + 'px';
+            el.style.left = (Math.random() * 100) + 'vw';
+            const dur = Math.random() * 7 + 10;
+            el.style.animationDuration = dur + 's';
+            el.style.animationDelay = (Math.random() * 1.5) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), (dur + 3) * 1000);
+        }
+        setInterval(spawnRainFlower, 500);
+        for (let i = 0; i < 12; i++) setTimeout(spawnRainFlower, i * 200);
+
+        /* ══════════════════════════════════════════════════════════
+           FLUJO: INICIO → CARTA → UNIVERSO
+        ══════════════════════════════════════════════════════════ */
+        const elInicio = document.getElementById('inicio');
+        const elCarta = document.getElementById('carta-overlay');
+        const elUniverso = document.getElementById('universo');
+
+        function startJourney() {
+            // Iniciar música local
+            const audio = document.getElementById('musica-fondo');
+            if (audio) {
+                audio.play().catch(e => console.log("Audio play blocked", e));
+            }
+
+            elInicio.style.opacity = '0';
+            setTimeout(() => {
+                elInicio.style.display = 'none';
+                elUniverso.style.opacity = '1';
+                elCarta.style.visibility = 'visible';
+                elCarta.style.opacity = '1';
+                setTimeout(() => elCarta.classList.add('visible'), 80);
+            }, 1500);
+        }
+
+        function closeLetter() {
+            elCarta.classList.remove('visible');
+            elCarta.style.opacity = '0';
+            setTimeout(() => { elCarta.style.display = 'none'; }, 1500);
+        }
+    </script>
+</body>
+
+</html>
