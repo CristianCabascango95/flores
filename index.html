@@ -223,6 +223,7 @@
             height: 600px;
             transform-style: preserve-3d;
             transition: transform 0.08s linear;
+            transform-origin: center center; /* Crucial para el escalado */
         }
 
         /* ── Centro / Nombre: orbita girando como planeta ── */
@@ -267,8 +268,8 @@
 
         #centro h1 {
             font-family: 'Cinzel', serif;
-            font-size: clamp(3.5rem, 6vw, 5.5rem);
-            letter-spacing: 8px;
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            letter-spacing: clamp(4px, 2vw, 8px);
             color: #fff;
             text-shadow:
                 0 0 20px #fff,
@@ -1062,21 +1063,44 @@
         });
 
         /* ══════════════════════════════════════════════════════════
-           MOVIMIENTO 3D CON RATÓN
+           MOVIMIENTO 3D CON RATÓN Y TOQUE (RESPONSIVO)
         ══════════════════════════════════════════════════════════ */
         let targetRX = 0, targetRY = 0, currentRX = 0, currentRY = 0;
 
-        document.addEventListener('mousemove', e => {
+        function updateRotation(x, y) {
             const cx = window.innerWidth / 2;
             const cy = window.innerHeight / 2;
-            targetRX = -(e.clientY - cy) / 12;   // más rápido (antes /30)
-            targetRY = (e.clientX - cx) / 12;
-        });
+            targetRX = -(y - cy) / 12;
+            targetRY = (x - cx) / 12;
+        }
+
+        document.addEventListener('mousemove', e => updateRotation(e.clientX, e.clientY));
+        document.addEventListener('touchmove', e => {
+            if (e.touches.length > 0) {
+                updateRotation(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        /* Escalado automático de la escena */
+        function handleResize() {
+            const scena = document.getElementById('escena');
+            const ww = window.innerWidth;
+            const wh = window.innerHeight;
+            const minSide = Math.min(ww, wh);
+            // Si la pantalla es menor a 700px, escalamos la escena (base 600px)
+            const scale = ww < 700 ? (ww / 720) : (wh < 700 ? (wh / 720) : 1);
+            scena.style.transformOrigin = 'center center';
+            // Aplicamos el escalado junto con la rotación en el loop smoothCamera
+            window.currentScale = Math.max(0.4, Math.min(1, scale));
+        }
+        window.addEventListener('resize', handleResize);
+        handleResize();
 
         (function smoothCamera() {
-            currentRX += (targetRX - currentRX) * 0.14;  // más ágil (antes 0.07)
+            currentRX += (targetRX - currentRX) * 0.14;
             currentRY += (targetRY - currentRY) * 0.14;
-            escena.style.transform = `rotateX(${currentRX}deg) rotateY(${currentRY}deg)`;
+            const s = window.currentScale || 1;
+            escena.style.transform = `scale(${s}) rotateX(${currentRX}deg) rotateY(${currentRY}deg)`;
             requestAnimationFrame(smoothCamera);
         })();
 
